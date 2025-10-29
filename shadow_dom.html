@@ -1,0 +1,125 @@
+<!-- note ==>One element → one shadow DOM
+
+Each element (like <user-card>) can have only one shadow root. -->
+<!--note: the custome tag name should be with- , like examle=cutome-buuton-->
+<!-- If you take a look at UI Events specification, most events have composed: true:
+
+blur, focus, focusin, focusout,
+click, dblclick,
+mousedown, mouseup mousemove, mouseout, mouseover,
+wheel,
+beforeinput, input, keydown, keyup.
+All touch events and pointer events also have composed: true.
+
+There are some events that have composed: false though:
+
+mouseenter, mouseleave (they do not bubble at all),
+load, unload, abort, error,
+select,
+slotchange. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <custome-button>🚀 Launch</custome-button>
+
+    <!-- Case 2: using attribute (still works) -->
+    <custome-button data=" Save"></custome-button>
+    <template id="template_id">
+        <div>
+            <p>this is template data</p>
+            <h1>All fruits data:</h1>
+            <ul>
+                <li id="list"></li>
+            </ul>
+        </div>
+
+
+    </template>
+    <button onclick="opentemplate()" id="btn">Open</button>
+    <div id="container"></div>
+<div>
+    <evnt-with-slot>
+    <span slot="username">vishakha jangir</span>
+    </evnt-with-slot>
+
+</div>
+<br>
+<div id="box">click me !</div>
+
+</body>
+<script >
+    
+
+    document.addEventListener("DOMContentLoaded",function(){
+        let loginevent=new CustomEvent("user-login",{detail:{name:"vishakah",gae:20},composed:true,bubbles:true});
+    document.addEventListener("user-login", e => {
+  alert("User logged in: " + e.detail.name);
+});
+let box = document.getElementById("box");
+box.dispatchEvent(loginevent);
+    customElements.define('evnt-with-slot',
+        class extends HTMLElement{
+            connectedCallback(){
+            this.attachShadow({mode:'open'});
+            this.shadowRoot.innerHTML=`<div><p>name:</p><slot name="username"></slot></div>`;
+            //So events move from child → parent → grandparent until <html>.
+            //When you click on an element, the event doesn’t just happen there.
+//It bubbles up (moves upward) through its parent elements.
+            this.shadowRoot.firstElementChild.onclick=e=>alert("inner target"+e.target.tagName+" path :"+e.composedPath())
+            }
+
+        });
+        document.querySelector("evnt-with-slot").onclick =
+  e => alert("outer target:" + e.target.tagName+"path:"+e.composedPath());
+
+    customElements.define('custome-button',
+        class extends HTMLElement{
+            connectedCallback(){
+                const btn=this.attachShadow({mode:'open'});
+                btn.innerHTML=`<style>
+                        button {
+                            padding: 8px 16px;
+                            background: #007bff;
+                            border: none;
+                            border-radius: 5px;
+                            color: white;
+                            cursor: pointer;
+                        }
+                        button:hover {
+                            background: #0056b3;
+                        }
+                    </style>
+                    <button>
+                        <!-- slot placeholder -->
+                        <slot>click${this.getAttribute('data') || ''}</slot>
+                    </button>`;
+            }
+        }
+    )
+let template_id=document.getElementById("template_id");
+
+let container=document.getElementById("container");
+let d=["apply","banana","cherry"];
+    function opentemplate(){
+//         .content gives you the DocumentFragment that contains everything inside the <template>.
+//             .cloneNode(true)
+// cloneNode() makes a copy of a node.
+// The argument:
+// true → Deep clone (copies the node and all its children).
+//false → Shallow clone (copies only the node itself, not its children).
+        let data=template_id.content.cloneNode(true);//if true then deep copy (copy with contant with child also, not refernce ), and if false then shallow copy ((copy with contant without child also,  refernce ))
+        data.getElementById("list").textContent=d;
+        container.appendChild(data);
+    }
+    });
+</script>
+</html>
+<!-- Without slot → you can only control the button text using attributes.
+With slot → you can drop any content (text, emoji, even HTML tags) inside your custom element and it will appear in the right place. -->
+<!-- Think of a slot as a placeholder (or an empty hole) inside your custom element where you can put your own content. -->

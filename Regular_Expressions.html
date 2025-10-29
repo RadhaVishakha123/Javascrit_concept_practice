@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let str = "😀";
+
+console.log(/./.test(str));     // false (without u, emoji is broken into parts)
+console.log(/./u.test(str));    // true  (with u, emoji is matched correctly)
+let text1 = "cat scatter category";
+
+// Find "cat" as a separate word
+console.log(text1.match(/\bcat\b/g)); 
+// ["cat"]
+
+// Without \b → matches everywhere
+console.log(text1.match(/cat/g));
+// ["cat", "cat", "cat"]
+let text = "aa abc abbc abbbc abbbbc" ;
+
+// 1 or more "b"
+console.log(text.match(/ab+/g)); 
+// ["ab", "abb", "abbb"]
+
+// 0 or more "b"
+console.log(text.match(/ab*/g)); 
+// ["a", "ab", "abb", "abbb"]
+
+// 0 or 1 "b"
+console.log(text.match(/ab?/g)); 
+// ["a", "ab", "ab"]
+
+// exactly 2 "b"
+console.log(text.match(/ab{2}/g)); 
+// at least n times
+console.log(text.match(/ab{2,}/g)); 
+//
+
+
+// between 1 and 3 "b"
+console.log(text.match(/ab{1,3}/g)); 
+// ["ab", "abb", "abbb"]
+
+let regex = /a\w+/g;
+let str1 = "I have a cat and a dog";
+console.log("str1 data array=>",str1.match(regex));
+let regexp = /".*"/g; 
+let str2 = 'a "witch" and her "broom" is one'; 
+alert( str2.match(regexp) ); // "witch", "broom"
+
+let text2 = "Name: Alice, Age: 25 20 ";
+let result = text2.match(/Name: (\w+), Age: (\d+)/);
+
+console.log(result[0]); // "Name: Alice, Age: 25"
+console.log(result[1]); // "Alice"   (first group)
+console.log(result[2]); // "25"      (second group
+let str3 = "word word, test test, hello hi";
+
+let regex1 = /(\w+)\s\2/g;  
+// (\w+) → capture a word
+// \1    → match the SAME word again
+
+console.log(str3.match(regex1));
+// ["word word", "test test"]
+let str4 = "hello123 world";
+
+console.log(str4.match(/\w+(?=\d+)/));
+// ["hello123"] → word characters only if followed by digits
+
+let str5 = "USD100 EUR200";
+
+console.log(str5.match(/(?<=USD)\d+/));
+    </script>
+
+    
+</body>
+</html>

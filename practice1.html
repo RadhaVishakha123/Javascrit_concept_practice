@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .upload-box {
+      width: 250px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      background-color: #b6b6b6;
+    }
+    .generatercontainer{
+      width: 250px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      background-color: #b6b6b6;
+    }
+
+    .preview-circle {
+        width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #aba8b5;
+    margin: 0 auto 1rem auto;
+}
+      
+    
+
+    .preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-group {
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0.25rem;
+    border-radius: 10px;
+    background-color: rgb(96 96 96);
+    border: 1px solid rgb(224 219 233);
+    }
+    button:hover{
+      background-color: rgb(113, 113, 245);
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 20px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4caf50, #81c784);
+      transition: width 0.3s ease;
+      display: none;
+    }
+
+    #status {
+      margin-top: 0.5rem;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div>
+  <!-- Add this in your body after generator container -->
+<div class="generatercontainer">
+  <h1>Popup Example</h1>
+  <button onclick="openPopup()">Open Popup</button>
+  <button onclick="focusPopup()">Focus Popup</button>
+  <button onclick="blurPopup()">Blur Popup</button>
+  <p id="popupMessage">Popup status will appear here...</p>
+</div>
+
+<!-- Example iframe to demonstrate frames -->
+<iframe srcdoc="<h2 style='color:blue'>Hello from iframe!</h2>" name="myFrame" width="300" height="100"></iframe>
+</div>
+<script>
+  let popupwindow=null;
+  function openPopup(){
+    popupwindow=window.open(
+      "",
+      "mypoup",
+      "width=400,height=300,left=200,top=200"
+    );
+    
+    popupwindow.document.write(`
+      <h2>Popup Window</h2>
+      <p>This popup was opened by parent window</p>
+      <button onclick="sendBack()">Send Data to Parent</button>
+      <script>
+        function sendBack(){
+          window.opener.document.getElementById('popupMessage').innerText =
+            '✅ Message received from Popup!';
+        }
+      <\/script>
+    `);
+
+    document.getElementById("popupMessage").innerText =
+      "Popup opened successfully!";
+      // Start checking every second if popup is closed
+  checkTimer = setInterval(() => {
+    if (popupwindow.closed) {
+      clearInterval(checkTimer); // stop checking
+      alert("Popup closed!");
+      document.getElementById("popupMessage").innerText =
+        "❌ Popup was closed!";
+    }
+  }, 1000);
+     
+  }
+  // Inside popup
+
+
+  
+    // Bring popup to front
+    function focusPopup() {
+      if (popupwindow && !popupwindow.closed) {
+        popupwindow.focus();
+        document.getElementById("popupMessage").innerText = "Popup focused!";
+      } else {
+        document.getElementById("popupMessage").innerText = "❌ Popup not available!";
+      }
+    }
+
+    // Send popup behind
+    function blurPopup() {
+      if (popupwindow && !popupwindow.closed) {
+        popupwindow.blur();
+        document.getElementById("popupMessage").innerText = "Popup blurred!";
+      } else {
+        document.getElementById("popupMessage").innerText = "❌ Popup not available!";
+      }
+    }
+function checkFrames() {
+    // Access the first iframe
+    let iframeWin = frames["myFrame"];
+    console.log("Iframe window object:", iframeWin);
+    console.log("Iframe document:", iframeWin.document.body.innerHTML);
+  }
+
+  // Run after page loads
+  window.onload = () => {
+    checkFrames();
+    console.log("child:",window.opener.document.title); // Title of parent window
+  };
+  
+</script>
+  <div class="upload-box">
+    <h3>Upload Photo</h3>
+    <input type="file" id="fileInput" accept="image/*"><br>
+
+    <div class="preview-circle" id="previewCircle">
+      <img id="previewImg" src="">
+    </div>
+
+    <div class="btn-group">
+      <button id="uploadBtn">Upload</button>
+      <button id="cancelBtn">Cancel</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p id="status"></p>
+  </div>
+  <div class="generatercontainer">
+    <h1>generators function example</h1><br>
+    <span id="status1"></span><br>
+    <p>user id:<span id="userid"></span></p><br>
+    <button onclick="generateId()">Generate Id</button>
+
+  </div>
+  <!-- generater function use -->
+  <script>
+    async function* generate(){
+      let i=100;
+      while(true){
+        await new Promise((resolve)=>{
+          setTimeout(resolve,1000)
+
+        });
+
+        i++;
+// Passing Values into Generators
+// Generators can send and receive values:
+// function* → generator function.
+// .next() → resume execution.
+// yield → pause and return value.
+        let change=yield i;
+        console.log(change);
+      }
+    }
+    let Sg=generate()
+    async function generateId(){
+      document.getElementById('status1').innerHTML="Wait 1 second.....";
+     let result=await Sg.next("user is change");
+     document.getElementById('status1').innerHTML="";
+      document.getElementById('userid').innerText=result.value;
+
+    }
+
+  </script>
+
+  
+    <script>
+        allfunction={
+             on(eventname,handler){
+                if(!this.handlers)this.handlers={};
+                if(!this.handlers[eventname]) this.handlers[eventname]=[];
+                this.handlers[eventname].push(handler);
+             },
+             off(eventname,handler){
+                let handlers=this.handlers?.[eventname];
+                if(!handlers) return;
+                this.handlers[eventname]=handlers.filter(h=>h!==handler);
+
+             },
+             emit(eventname , ...arg){
+              if(!this.handlers?.[eventname]) return;
+              this.handlers[eventname].forEach(handler=> {handler.apply(this,arg)});
+             }
+             
+        };
+        class FileUploader {
+      constructor(file) {
+        this.file = file;
+        this._interval = null;
+        this._isDone = false;
+      }
+      upload(){
+        if(!this.file){
+          this.emit('error',"no file  selected!");
+          return;
+        }
+        this.emit("start",this.file.name);
+        let progress=0;
+        this._isDone=false;
+        this._interval=setInterval(()=>{
+          progress+=20;
+          this.emit("progress",progress);
+          if (progress >= 100) {
+            clearInterval(this._interval);
+            this._isDone = true;
+            this.emit("done", this.file);
+          }
+
+        },500);
+
+
+      }
+      cancel(){
+        if (this._interval) {
+          clearInterval(this._interval);
+          this._interval = null;
+        }
+        if (this._isDone) {
+          this.emit("removePreview"); // remove photo if already shown
+        } else {
+          this.emit("canceled", this.file?.name); // cancel during upload
+        }
+      }
+
+      }
+        
+        Object.assign(FileUploader.prototype,allfunction);
+        const fileInput = document.getElementById("fileInput");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const progressBar = document.getElementById("progressBar");
+    const status = document.getElementById("status");
+    const previewCircle = document.getElementById("previewCircle");
+    const previewImg = document.getElementById("previewImg");
+    let uploader=null;
+    uploadBtn.addEventListener('click',()=>{
+      const file=fileInput.files[0];
+      uploader=new FileUploader(file);
+       uploader.on("start", (fileName) => {
+        status.textContent = `Uploading ${fileName}...`;
+        progressBar.style.width = "0%";
+        previewCircle.style.display = "none"; // hide old preview
+        progressBar.style.display="block";
+      });
+
+      uploader.on("progress", (p) => {
+        progressBar.style.width = `${p}%`;
+        status.textContent = `Uploading... ${p}%`;
+      });
+
+      uploader.on("done", (file) => {
+        status.textContent = `✅ Upload complete: ${file.name}`;
+
+        // Show preview circle with photo
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewImg.src = e.target.result;
+          previewCircle.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      uploader.on("error", (msg) => {
+        status.textContent = `❌ ${msg}`;
+        progressBar.style.display="none";
+      });
+
+      uploader.on("canceled", (fileName) => {
+        status.textContent = `❌ Upload canceled: ${fileName}`;
+        previewCircle.style.display = "block"; // no preview
+        progressBar.style.display="none";
+      });
+
+      uploader.on("removePreview", () => {
+        status.textContent = `❌ Photo removed`;
+        previewCircle.style.display = "none"; // remove preview if already shown
+        progressBar.style.display="none";
+      });
+      uploader.upload();
+
+    });
+    cancelBtn.addEventListener('click',()=>{
+      if(uploader){
+        uploader.cancel();
+      }
+
+    });
+
+
+    </script>
+  <!-- promise -->
+   <!-- So, in your case:
+resolve(user);
+
+
+means:
+
+The async operation (inside setTimeout) finished.
+
+Mark this Promise as fulfilled/successful. 
+if remove this then resualt not pass to other .then()
+-->
+
+<!-- Pass the user object as the result to whoever is waiting with .then(...). -->
+    <script>
+      function User(user){
+        return new Promise((resolve)=>{
+          setTimeout(() => {
+            console.log("usar mail");
+            resolve(user);
+          }, 1000);
+
+        });
+      }
+      function sendmail(user){
+        return new Promise((resolve)=>{
+          setTimeout(() => {
+            console.log("usar mail2:",user.email)
+            resolve(user)
+          }, 100);
+
+        });
+      }
+      User({email:"skdnv"}).then(sendmail).catch(console.error());
+      // ✅ Fake async functions to simulate real project work
+function uploadPhoto(file) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("📤 Photo uploaded:", file);
+      resolve({ fileUrl: "/uploads/" + file });
+    }, 1000);
+  });
+}
+
+function saveToDatabase(fileData) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("💾 File info saved to DB:", fileData.fileUrl);
+      resolve({ userId: 1, photo: fileData.fileUrl });
+    }, 1000);
+  });
+}
+
+function fetchUserProfile(userId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("👤 User profile fetched");
+      resolve({ id: userId, name: "Alice", photo: "/uploads/photo.jpg" });
+    }, 1000);
+  });
+}
+
+// 🚀 Async/Await version
+async function updateUserProfile() {
+  try {
+    const fileData = await uploadPhoto("photo.jpg");   // wait for upload
+    const saved = await saveToDatabase(fileData);      // wait for DB save
+    const profile = await fetchUserProfile(saved.userId); // wait for user data
+
+    console.log("✅ Done! User profile:", profile);
+  } catch (err) {
+    console.error("❌ Error:", err);
+  }
+}
+
+updateUserProfile();
+
+    </script>
+    
+</body>
+</html>

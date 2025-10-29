@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <script>
+    
+    
+    x  =parseInt(prompt("Enter First Number"));
+let y =parseInt(prompt("Enter the Second number:"));
+function add(a , b){
+let c=a+b;
+return c;
+}
+debugger
+let result=add(x,y);
+alert("addition"+result);
+console.log(result);
+</script>
+     -->
+<div>
+    <p id="clone"></p>
+    <p id="merging"></p>
+    
+    <p id="clone3"></p>
+    <p id="clone4"></p>
+</div>
+<div>
+    <p id="asesort">
+
+    </p>
+</div>
+<button id="btn1">green</button>
+<button id="btn2">red</button>
+
+<!-- <script src="datetime.js"></script> -->
+<!-- <script src="clon.js"></script>-->
+<script> 
+//this is become long if more button
+    // document.getElementById("btn1").onclick=function(){
+    //     document.body.style.backgroundColor="green";
+    // }
+    // document.getElementById("btn2").onclick=function(){
+    //     document.body.style.backgroundColor="red";
+    // }
+    function buttonclick(color){
+        //document.body.style.backgroundColor=`${color}`;
+        return function demo(){
+            document.body.style.backgroundColor=`${color}`;
+
+        }
+    }
+    document.getElementById("btn2").onclick=buttonclick("red"); //in this the executeable function return , not function
+document.getElementById("btn1").onclick=buttonclick("green");
+
+// When you write buttonclick("red"), you are calling the function immediately.
+// So buttonclick("red") executes right away, changes the background color immediately, and returns undefined.
+
+// That’s why onclick = undefined.
+// So, when you later click the button, nothing happens.
+//
+//why
+//Because onclick needs a function reference, not the result of running the function.
+//if you use parentheses (), you run it immediately instead of giving a reference.
+//
+// function buttonclick(color){
+//         document.body.style.backgroundColor=`${color}`;
+    
+//     }
+//     document.getElementById("btn2").onclick=buttonclick; //in this the executeable function return , not function
+// document.getElementById("btn1").onclick=buttonclick;
+
+
+</script>
+<script>
+    function sayhellow(name){
+        console.log("hellow"+name)
+    }
+    function timedecorator(func){
+        return function(name){
+            console.log("starting ....");
+            func(name);//orignal function
+            console.log("end ....");
+        }
+    }
+    let obj1=timedecorator(sayhellow);//wraps it inside another function, adds extra steps before/after, and still calls the original.
+    obj1("vishakha");
+    const lan=["python", "java","c"];
+    lan.forEach(function (value){
+        console.log(value);
+    });
+    lan.forEach((value , index, arr)=>{//parameterse in this
+        console.log(value+"index:"+index+"arr"+arr);
+    });
+    function demo(item){
+        console.log(item);
+    }
+lan.forEach(demo);//give only reference , not execute the function =>demo()
+let lan1=[
+    {
+        language:"java",
+        software:"vsc"
+    },
+    {
+        language:"python",
+        software:"vsc"
+    },
+    {
+        language:"c",
+        software:"vsc"
+    }
+];
+lan1.forEach((item)=>{
+    console.log(item.language+" "+item.software);
+});
+// filter
+//With { }, you must use return.
+// Without { }, return is automatic.
+let langu=lan1.filter((i)=>{return i.software=="vsc"});// { }<= this is scope , if use. this{} then return is compalsary
+console.log(langu)
+let langu2=lan1.filter((i)=>i.language=="c");
+console.log(langu2)
+//map
+//reduce(accumulator,currentvalue)
+let a=[1,2,3];
+let b=a.reduce(function(intial,curr){
+
+console.log(`intial:${intial}, current:${curr}`);
+return intial+curr;
+},0)
+console.log(b)
+
+</script>
+<script>
+    let obj5={
+        a:"A",
+        b:"B",
+        c:"C",
+d1:function(name,age){
+console.log(this);
+console.log(`${name}, ${age}`);
+}
+    }
+    let obj6={
+        e:"E",
+        f:"F",
+        a:"b"
+    }
+let d=function(name,age){
+console.log(this);
+console.log(`${name}, ${age}`);
+}
+obj5.d1.call(obj6,"vishakha_call","20");//call()
+obj5.d1.apply(obj6,["vishakha_apply","20"]);//apply()
+let bind1=obj5.d1.bind(obj6,"vishakha_bind","20");//bind()
+bind1();
+d.call(obj5,"vishakha_call","20");//call()
+d.apply(obj5,["vishakha_apply","20"]);//apply()
+let bind2=d.bind(obj5,"vishakha_bind","20");//bind()
+bind2();
+
+</script>
+<script>
+    //every object property is not just a value. Each property also has extra settings (called flags).
+    //writable(true[can change]/false[can not chnage], enumerable(true[property will show in loop]/false[can not show in loop],configurable(true[proprty can delete , falt can cahnge]/false[not delete]))) 
+    let user={
+        name:"vishakha",
+        age:20
+    }
+    //get the property description
+    let userpropertydes=Object.getOwnPropertyDescriptor(user,"name");
+    let userpropertydes1=Object.getOwnPropertyDescriptor(user,"age");
+    console.log(userpropertydes);
+    console.log(userpropertydes1);
+    //defin ethe property
+    Object.defineProperty(user,"name",{
+        writable: false,   // now value cannot be changed
+  enumerable: false, // hidden in loops
+  configurable: false // cannot delete
+    });
+    user.name = "Aarav";   // ❌ won't change
+console.log(user.name); // Vishakha
+
+for (let key in user) {
+  console.log(key); // nothing shows, because enumerable is false
+}
+
+delete user.name;  
+// Accessor property =.does not hold the value diretly it have two fu=>get(), set()
+// It still has the flags:
+
+// enumerable
+
+// configurable
+let User1={
+    firstname:"vishakha",
+    lastname:"jangir",
+get fullname(){
+    console.log(`${this.firstname},  :${this.lastname}`);
+},
+set fullname(value){
+[this.firstname,this.lastname]=value.split(" ");
+}
+};
+console.log(User1.fullname);
+User1.firstname="suman";
+User1.lastname="devi";
+console.log(User1.fullname);
+console.log(Object.getOwnPropertyDescriptor(User1,"firstname"))
+</script>
+<script>
+   class Class1{
+    constructor(){
+        this.name="vishakha";
+    }
+    
+    demo(){
+        console.log(`${this.name}`);
+    }
+    }
+    let class2={
+        name:"suman"
+
+    };
+    Object.prototype.objectone=function(){
+      console.log(`class:${this.name}`);
+    }
+    Class1.prototype.objecttwo=function(){
+        console.log(`class1 only:${this.name}`);
+    }
+    // Create an instance of Class1
+let obj11 = new Class1();
+    obj11.objectone();
+    class2.objectone();
+    obj11.objecttwo();
+    //class2.objecttwo(); can not do this becouse (this for class1 object)
+//inheritance
+let inter1={
+name:"inter1",
+work() {
+    console.log(this.name + " is working.");
+  }
+
+}
+let inter2={
+name:"inter2"
+}
+let inter3={
+    name:"inter3",
+    //__proto__:inter1
+}
+Object.setPrototypeOf(inter3,inter1); //__proto__:inter1 this is also work ,
+//console.log(inter3.name);//suman
+inter3.work();
+//inter2.work(); this gave you error
+let username="  demo";
+String.prototype.truelength=function(){
+    console.log(`${this}`);
+    console.log(`True length:${this.trim().length}`);
+}
+username.truelength();
+</script>
+<script src="clon.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Popup Page</h2>
+  <button onclick="sendBack()">Send Back to Parent</button>
+  <p id="popupStatus">Waiting for messages...</p>
+  <script>
+    window.addEventListener("message",function(event){
+        document.getElementById("popupStatus").innerText="data from the parent"+event.data;
+
+    })
+    function sendBack(){
+        window.opener.postMessage("data from the child poup","*");
+    }
+  </script>
+</body>
+</html>

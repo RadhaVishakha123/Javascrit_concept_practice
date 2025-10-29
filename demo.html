@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Parent Page</h2>
+  <button onclick="openPopup()">Open Popup</button>
+  <button onclick="sendMessage()">Send Message to Popup</button>
+  <p id="status">Status: Waiting...</p>
+    <script>
+        let popup=null;
+        function openPopup(){
+            popup=window.open("popup.html","mypopup","width=400,height=300");
+            document.getElementById("status").innerText="oppup open succesfully!..";
+        }
+        function sendMessage(){
+            popup.postMessage("hello from the parent!","*");
+            document.getElementById("status").innerText="send message to popup!..";
+        }
+        window.addEventListener("message",function(event){
+document.getElementById("status").innerText="send message to popup!.."+event.data;
+        });
+    </script>
+</body>
+</html>

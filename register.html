@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Box with Validation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px 30px 30px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      position: relative;
+      text-align: center;
+      color: white;
+    }
+
+    #logoimage img {
+      width: 70px;
+      height: 70px;
+      border: 3px solid white;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 15px;
+      background: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .login-box h2 {
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #6c63ff;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #574bff;
+      transform: translateY(3px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .toggle {
+      margin-top: 15px;
+      color: #f1f1f1;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box" id="Userform">
+    <!-- Logo -->
+    <div id="logoimage">
+      <img src="images.png" alt="Logo">
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="text" id="loginUser" placeholder="Username">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button onclick="validateLogin()">Login</button>
+      <div id="loginError" class="error"></div>
+      <div class="toggle" onclick="showSignup()">Don’t have an account? Sign Up</div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="hidden">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="email" id="signupEmail" placeholder="Email">
+      <input type="password" id="signupPass" placeholder="Password">
+      <input type="password" id="signupConfirm" placeholder="Confirm Password">
+      <input type="tel" id="signupphone" placeholder="Contact Number" maxlength="10" >
+      <button onclick="validateSignup()">Sign Up</button>
+      <div id="signupError" class="error"></div>
+      <div class="toggle" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- FORM TOGGLE ----------
+    function showSignup() {
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("signupForm").classList.remove("hidden");
+    }
+
+    function showLogin() {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+    }
+
+    // ---------- VALIDATION USING PROXY ----------
+    const validator = {
+      set(obj, prop, value) {
+        if (prop === "username") {
+          if (value.length < 3) throw "Username must be at least 3 characters!";
+        }
+        if (prop === "email") {
+          if (!/\S+@\S+\.\S+/.test(value)) throw "Invalid email format!";
+        }
+        if (prop === "password") {
+          if (value.length < 6) throw "Password must be at least 6 characters!";
+        }
+        if (prop === "confirm") {
+          if (value !== obj.password) throw "Passwords do not match!";
+        }
+        if(prop=="phone"){
+            if(value.length!==10) throw "Phone number must be 10 digit";
+        }
+        // obj[prop] = value;
+        // return true;
+        // ✅ instead of obj[prop] = value;
+    return Reflect.set(obj, prop, value);
+      }
+    };
+
+    function validateLogin() {
+      const loginUser = document.getElementById("loginUser").value;
+      const loginPass = document.getElementById("loginPass").value;
+      const user = new Proxy({}, validator);
+
+      try {
+    user.username = loginUser;
+    user.password = loginPass;
+
+    // ✅ Change all error elements to white
+    let errors = document.getElementsByClassName("error");
+    for (let i = 0; i < errors.length; i++) {
+        errors[i].style.color = "white";
+    }
+
+    document.getElementById("loginError").innerText = "✅ Login successful!";
+} 
+ catch (err) {
+        document.getElementById("loginError").innerText = "❌ " + err;
+      }
+    }
+
+    function validateSignup() {
+      const signupName = document.getElementById("signupName").value;
+      const signupEmail = document.getElementById("signupEmail").value;
+      const signupPass = document.getElementById("signupPass").value;
+      const signupConfirm = document.getElementById("signupConfirm").value;
+      const signupphone = document.getElementById("signupphone").value;
+
+
+      const newUser = new Proxy({}, validator);
+
+      try {
+        newUser.username = signupName;
+        newUser.email = signupEmail;
+        newUser.password = signupPass;
+        newUser.phone=signupphone;
+        newUser.confirm = signupConfirm;
+        let errors = document.getElementsByClassName("error");
+    for (let i = 0; i < errors.length; i++) {
+        errors[i].style.color = "white";}
+
+        document.getElementById("signupError").innerText = "✅ Signup successful!";
+      } catch (err) {
+        document.getElementById("signupError").innerText = "❌ " + err;
+      }
+    }
+    const phone = document.getElementById("signupphone");
+
+phone.addEventListener("keydown", function (e) {
+  // Allow control keys: backspace, delete, arrow keys, tab
+  if (
+    e.key === "Backspace" || 
+    e.key === "Delete" || 
+    e.key === "ArrowLeft" || 
+    e.key === "ArrowRight" || 
+    e.key === "Tab"
+  ) {
+    return; // ✅ allow these keys
+  }
+
+  // If already 10 digits, block further input
+  if (this.value.length >= 10) {
+    e.preventDefault(); // ❌ stop typing
+  }
+
+  // If non-numeric key pressed, block it
+  if (!/[0-9]/.test(e.key)) {
+    e.preventDefault();
+  }
+});
+
+
+  </script>
+</body>
+</html>
